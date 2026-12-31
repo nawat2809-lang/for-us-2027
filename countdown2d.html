@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เคาท์ดาวน์ปีใหม่ด้วยกัน</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--text:#fff4e0;--soft:#c9d2f5;--panel:rgba(14,22,64,.78);--line:rgba(255,255,255,.2);--gold:#ffd27a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--text:#fff4e0}}
+:root[data-theme="dark"]{--text:#fff4e0}
+html,body{height:100%;margin:0}
+body{background:#0a1240;font-family:'Mali','Sarabun',system-ui,sans-serif;color:var(--text);overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent}
+#stage{position:absolute;inset:0;background:linear-gradient(180deg,#0a1240 0%,#1d2f78 38%,#5a70c0 56%)}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 2.5s infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+.trees{position:absolute;left:0;right:0;bottom:calc(44% - 4px);background-repeat:repeat-x;pointer-events:none}
+.t1{height:84px;background-size:auto 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='80'%3E%3Cpath d='M30 4 L48 36 H38 L52 62 H8 L22 36 H12Z' fill='%230d1a4f'/%3E%3C/svg%3E")}
+.t2{height:56px;background-size:auto 100%;background-position:25px 0;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='80'%3E%3Cpath d='M30 4 L48 36 H38 L52 62 H8 L22 36 H12Z' fill='%23162a70'/%3E%3C/svg%3E")}
+#ground{position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(#e6ecff,#bcc9f3 35%,#8b9ce0);pointer-events:none}
+#lights{position:absolute;top:0;left:0;right:0;height:70px;pointer-events:none;z-index:2}
+.bulb{position:absolute;width:7px;height:7px;margin:-3px;border-radius:50%;background:currentColor;box-shadow:0 0 9px 2px currentColor;animation:tw 1.6s infinite alternate}
+#marq{position:absolute;top:calc(48px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(80vw,540px);text-align:center;z-index:2;pointer-events:none}
+.sign{display:inline-block;position:relative;padding:5px 22px;background:linear-gradient(#b5703b,#8c5128);color:#ffe9c4;border-radius:6px;font-weight:600;font-size:clamp(.95rem,3.8vw,1.25rem);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.sign::before{content:'';position:absolute;left:-4px;right:-4px;top:-7px;height:10px;background:#fff;border-radius:8px 8px 4px 4px}
+#marq svg{width:100%;display:block;margin-top:2px}
+.bulbs{filter:drop-shadow(0 0 7px #ffb84d);animation:gp 2.2s ease-in-out infinite alternate}
+@keyframes gp{from{opacity:.75}to{opacity:1}}
+#clock{position:absolute;z-index:8;top:calc(44px + env(safe-area-inset-top,0px));left:12px;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:.85rem;font-weight:600;font-variant-numeric:tabular-nums}
+#cats{position:absolute;left:0;right:0;bottom:calc(112px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:clamp(8px,4vw,40px);z-index:3;transition:transform .5s}
+body.fishing #cats{transform:translateY(-90px)}
+.cat{position:relative;width:clamp(120px,30vw,200px);cursor:pointer;transition:transform .5s}
+.cat svg{width:100%;display:block;overflow:visible;animation:br 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes br{50%{transform:scaleY(1.025)}}
+.cat.jump svg{animation:jp .5s}
+@keyframes jp{40%{transform:translateY(-16px)}}
+.tail{transform-origin:96px 118px;animation:sw 2.4s ease-in-out infinite}
+@keyframes sw{50%{transform:rotate(14deg)}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:bl 4.2s infinite}
+@keyframes bl{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#cats.hug .cat:first-child{transform:translateX(30%)}#cats.hug .cat:last-child{transform:translateX(-30%)}
+.nm{position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:.75rem;background:rgba(10,18,64,.6);padding:1px 10px;border-radius:999px;white-space:nowrap}
+.say{position:absolute;left:50%;bottom:104%;transform:translateX(-50%) scale(.8);width:max-content;max-width:min(60vw,220px);padding:8px 12px;border-radius:14px;background:#fff8e6;color:#4a3320;font-size:.85rem;line-height:1.4;text-align:center;opacity:0;pointer-events:none;transition:.25s;z-index:5}
+.say.on{opacity:1;transform:translateX(-50%) scale(1)}
+.heart{position:absolute;z-index:7;font-size:20px;pointer-events:none;animation:hp 1.6s ease-out forwards}
+@keyframes hp{to{transform:translate(var(--dx,0),-90px) scale(1.3);opacity:0}}
+#fire{position:absolute;right:clamp(8px,8vw,90px);bottom:calc(126px + env(safe-area-inset-bottom,0px));width:70px;height:60px;z-index:2;pointer-events:none}
+#fire .logs{position:absolute;bottom:0;left:6px;width:58px;height:10px;background:#8a4a1c;border-radius:5px;transform:rotate(-8deg);box-shadow:0 -6px 0 #a35a26}
+.fl{position:absolute;bottom:8px;left:24px;width:22px;height:34px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:linear-gradient(#ffe27a,#ff7a1a);opacity:0;transform-origin:50% 100%;animation:fk .35s infinite alternate;transition:opacity .4s}
+.fl.b{left:14px;width:16px;height:24px;animation-delay:.1s}.fl.c{left:38px;width:15px;height:22px;animation-delay:.2s}
+#fire.on .fl{opacity:1}
+@keyframes fk{from{transform:scale(1,.9) rotate(-4deg)}to{transform:scale(.9,1.1) rotate(4deg)}}
+#glow{position:absolute;inset:0;background:radial-gradient(circle at 85% 80%,rgba(255,150,60,.32),transparent 45%);opacity:0;transition:opacity .6s;pointer-events:none;z-index:2}
+#glow.on{opacity:1}
+#pond{position:absolute;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(88vw,420px);height:120px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 40% 40%,#1f5bb0,#0b2f78 70%);box-shadow:0 0 0 6px rgba(255,255,255,.55);display:none;overflow:hidden;z-index:2}
+body.fishing #pond{display:block}
+.fish{position:absolute;font-size:20px;animation:sf 7s linear infinite alternate}
+@keyframes sf{from{transform:translateX(0)}to{transform:translateX(220px) scaleX(-1)}}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;display:none}
+body.fishing #lines{display:block}
+#lines circle{fill:#ff4a4a;animation:bb 1.6s ease-in-out infinite}#lines circle.sink{fill:#a33;r:4;transform:translateY(9px);animation:none}
+@keyframes bb{50%{transform:translateY(2px)}}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:6}
+.lan{position:absolute;z-index:6;width:76px;padding:12px 6px 16px;border-radius:14px 14px 10px 10px;background:linear-gradient(#ffd56b,#ff9a3a);color:#5a2c08;font-size:.68rem;line-height:1.25;text-align:center;box-shadow:0 0 28px 10px rgba(255,170,70,.5);pointer-events:none;animation:ln 12s ease-in forwards;word-break:break-word}
+@keyframes ln{0%{transform:translate(0,0) scale(.6);opacity:0}6%{opacity:1;transform:translate(0,-20px) scale(1)}50%{transform:translate(var(--sx,20px),-45vh)}100%{transform:translate(calc(var(--sx,20px)*-1),-100vh) scale(.6);opacity:0}}
+#toast{position:absolute;z-index:9;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:88vw;padding:7px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:.85rem;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:1}
+#dock{position:absolute;z-index:9;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:6px;padding:8px 10px;border-radius:26px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(8px);max-width:96vw}
+body.fishing #dock{display:none}
+.d{width:54px;border:0;background:none;color:var(--text);font-family:inherit;cursor:pointer;padding:2px 0;touch-action:manipulation}
+.d i{display:block;font-style:normal;font-size:1.5rem;line-height:1.3}
+.d span{font-size:.65rem}
+.d.on i{filter:drop-shadow(0 0 6px #ffd27a)}
+#panel,#fishbar{position:absolute;z-index:10;left:50%;transform:translateX(-50%);display:none}
+#panel{bottom:calc(100px + env(safe-area-inset-bottom,0px));width:min(92vw,400px);padding:14px;border-radius:20px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(10px)}
+#panel.on{display:block}
+.who{display:flex;gap:8px;margin-bottom:8px}
+.chip{flex:1;border:1px solid var(--line);background:none;color:var(--soft);font-family:inherit;border-radius:999px;padding:6px;cursor:pointer}
+.chip.on{background:var(--gold);color:#4a2a10;border-color:var(--gold);font-weight:600}
+input{width:100%;box-sizing:border-box;font-family:inherit;font-size:1rem;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.1);color:var(--text);outline:none;user-select:text}
+input::placeholder{color:var(--soft)}
+.two{display:flex;gap:8px;margin-top:8px}
+.btn{flex:1;font-family:inherit;font-size:.95rem;font-weight:600;border:0;border-radius:999px;padding:11px 8px;cursor:pointer;background:var(--gold);color:#4a2a10;touch-action:manipulation}
+.btn.alt{background:rgba(255,255,255,.16);color:var(--text)}
+#fishbar{bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(94vw,440px);gap:8px}
+body.fishing #fishbar{display:flex}
+#fact{flex:1;font-size:1.05rem;padding:14px}
+#fact.go{background:linear-gradient(#ffe27a,#ffbf3a);animation:pl .4s infinite alternate}
+@keyframes pl{to{transform:scale(1.04)}}
+#intro{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(8,12,44,.7);backdrop-filter:blur(8px)}
+#intro .card{width:min(88vw,360px);padding:26px 22px;border-radius:26px;background:var(--panel);border:1px solid var(--line);text-align:center}
+#intro h1{margin:0 0 4px;font-size:1.45rem}#intro p{margin:0 0 16px;color:var(--soft);font-size:.9rem}
+#intro input{margin-bottom:10px;text-align:center}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="stars"></div>
+  <div class="trees t2"></div><div class="trees t1"></div>
+  <div id="lights"></div>
+  <div id="marq">
+    <div class="sign" id="sign">ฉัน ♥ เธอ</div>
+    <svg viewBox="0 0 440 156">
+      <rect x="86" y="126" width="9" height="30" fill="#5a3818"/><rect x="345" y="126" width="9" height="30" fill="#5a3818"/>
+      <rect x="56" y="124" width="328" height="9" rx="3" fill="#7b5230"/><rect x="56" y="120" width="328" height="6" rx="3" fill="#fff"/>
+      <text id="yr" x="220" y="116" text-anchor="middle" font-size="138" font-weight="700" font-family="Mali,sans-serif" fill="rgba(40,30,90,.4)" stroke="#8a5a1a" stroke-width="3">2027</text>
+      <text id="yr2" class="bulbs" x="220" y="116" text-anchor="middle" font-size="138" font-weight="700" font-family="Mali,sans-serif" fill="none" stroke="#ffd27a" stroke-width="6" stroke-dasharray="0 13" stroke-linecap="round">2027</text>
+    </svg>
+  </div>
+  <div id="ground"></div><div id="glow"></div>
+  <div id="fire"><div class="logs"></div><div class="fl"></div><div class="fl b"></div><div class="fl c"></div></div>
+  <div id="pond"><span class="fish" style="left:10%;top:30%">🐟</span><span class="fish" style="left:30%;top:60%;animation-delay:-3s">🐠</span><span class="fish" style="left:0;top:45%;animation-delay:-5s">🐟</span></div>
+  <svg id="lines"><line/><line/><circle r="6"/><circle r="6"/></svg>
+  <div id="cats"></div>
+  <canvas id="fx"></canvas>
+  <div id="clock">⏳ …</div>
+  <div id="toast"></div>
+  <div id="panel">
+    <div class="who" id="who"></div>
+    <input id="msg" maxlength="40" placeholder="เขียนข้อความถึงกัน…">
+    <div class="two"><button class="btn" id="bLan">ปล่อยโคม 🏮</button><button class="btn alt" id="bSay">ให้แมวพูด 💬</button></div>
+  </div>
+  <div id="dock">
+    <button class="d" data-a="write"><i>✍️</i><span>เขียน</span></button>
+    <button class="d" data-a="fw"><i>🎆</i><span>จุดพลุ</span></button>
+    <button class="d" data-a="fish"><i>🎣</i><span>ตกปลา</span></button>
+    <button class="d" data-a="fire"><i>🔥</i><span>กองไฟ</span></button>
+    <button class="d" data-a="hug"><i>🤗</i><span>กอด</span></button>
+  </div>
+  <div id="fishbar"><button class="btn alt" id="fexit">เล่นอื่น</button><button class="btn" id="fact">รอปลากินเบ็ด</button></div>
+  <div id="intro"><div class="card">
+    <h1>🌙 เคาท์ดาวน์ด้วยกัน</h1><p>ใส่ชื่อของเราสองคนก่อนนะ</p>
+    <input id="n0" maxlength="10" placeholder="ชื่อเรา"><input id="n1" maxlength="10" placeholder="ชื่อเธอ">
+    <button class="btn" id="start" style="width:100%">เริ่มเลย 💗</button>
+  </div></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),stage=$('stage');
+const names=['ฉัน','เธอ'];
+const TY=new Date().getFullYear()+1,T=new Date(TY,0,1);
+$('yr').textContent=$('yr2').textContent=TY;
+
+// ---------- แมว ----------
+function catSVG(o){return `<svg viewBox="0 0 130 140"><defs><clipPath id="h${o.id}"><circle cx="65" cy="58" r="32"/></clipPath><clipPath id="b${o.id}"><ellipse cx="65" cy="106" rx="36" ry="32"/></clipPath></defs>
+<g class="tail"><path d="M96 118 Q132 112 124 78" fill="none" stroke="${o.patch||o.base}" stroke-width="15" stroke-linecap="round"/></g>
+<ellipse cx="65" cy="106" rx="36" ry="32" fill="${o.base}"/>${o.patch?`<g clip-path="url(#b${o.id})"><ellipse cx="92" cy="98" rx="18" ry="24" fill="${o.patch}"/></g>`:''}
+<ellipse cx="65" cy="114" rx="20" ry="20" fill="${o.belly}"/>
+<ellipse cx="50" cy="134" rx="13" ry="8" fill="${o.base}"/><ellipse cx="80" cy="134" rx="13" ry="8" fill="${o.base}"/>
+<path d="M36 42 L40 10 L60 30Z" fill="${o.base}"/><path d="M94 42 L90 10 L70 30Z" fill="${o.base}"/>
+<path d="M41 34 L43 20 L53 30Z" fill="#f4a6b8"/><path d="M89 34 L87 20 L77 30Z" fill="#f4a6b8"/>
+<circle cx="65" cy="58" r="32" fill="${o.base}"/>${o.patch?`<g clip-path="url(#h${o.id})"><ellipse cx="40" cy="42" rx="17" ry="19" fill="${o.patch}"/></g>`:''}
+<g class="eyes"><ellipse cx="52" cy="58" rx="6" ry="7" fill="${o.eye}"/><ellipse cx="78" cy="58" rx="6" ry="7" fill="${o.eye}"/><ellipse cx="52" cy="58" rx="2.6" ry="5" fill="#1a1a22"/><ellipse cx="78" cy="58" rx="2.6" ry="5" fill="#1a1a22"/><circle cx="54" cy="55" r="1.6" fill="#fff"/><circle cx="80" cy="55" r="1.6" fill="#fff"/></g>
+<path d="M62 68 L68 68 L65 72Z" fill="#f08aa0"/><path d="M65 72 Q60 77 56 74 M65 72 Q70 77 74 74" stroke="#555" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M44 70 L28 67 M44 74 L28 77 M86 70 L102 67 M86 74 L102 77" stroke="#888" stroke-width="1" opacity=".6"/>
+<rect x="38" y="82" width="54" height="12" rx="6" fill="#e03a4a"/><path d="M80 90 L87 114 L74 112Z" fill="#c92c3c"/></svg>`}
+const defs=[{id:0,base:'#fff7ee',belly:'#fff',patch:'#e9893a',eye:'#d8a93a'},{id:1,base:'#252a57',belly:'#303670',patch:null,eye:'#ffd23c'}];
+const catsEl=$('cats'),cats=defs.map((o,i)=>{
+  const d=document.createElement('div');d.className='cat';
+  d.innerHTML=`<div class="nm"></div><div class="say"></div>`+catSVG(o);
+  d.onpointerdown=e=>{e.stopPropagation();poke(i)};catsEl.appendChild(d);return d});
+const meows=['เมี๊ยว~ 💗','คิดถึงนะ','รักนะ','หนาวจัง ขอกอดหน่อย','อยู่ด้วยกันตลอดเลยนะ','ปีหน้าก็ขอเธออีกนะ'];
+function say(i,t,ms=4000){const s=cats[i].querySelector('.say');s.textContent=t;s.classList.add('on');clearTimeout(s.t);s.t=setTimeout(()=>s.classList.remove('on'),ms)}
+function hearts(i,n=4){const r=cats[i].getBoundingClientRect();for(let k=0;k<n;k++){const h=document.createElement('div');h.className='heart';h.textContent=['💗','💖','💕'][k%3];h.style.left=(r.left+r.width*(.3+Math.random()*.4))+'px';h.style.top=(r.top+r.height*.2)+'px';h.style.setProperty('--dx',(Math.random()*60-30)+'px');h.style.animationDelay=k*.12+'s';stage.appendChild(h);setTimeout(()=>h.remove(),2000)}}
+function poke(i){cats[i].classList.remove('jump');void cats[i].offsetWidth;cats[i].classList.add('jump');hearts(i);say(i,meows[Math.floor(Math.random()*meows.length)],2500)}
+let toastT;function toast(t,ms=3200){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),ms)}
+
+// ---------- ชื่อ ----------
+function setNames(){names.forEach((n,i)=>cats[i].querySelector('.nm').textContent=n);$('sign').textContent=names[0]+' ♥ '+names[1];
+  $('who').innerHTML='';names.forEach((n,i)=>{const b=document.createElement('button');b.className='chip'+(i?'':' on');b.textContent=n;b.onclick=()=>{who=i;[...$('who').children].forEach((c,k)=>c.classList.toggle('on',k===i))};$('who').appendChild(b)})}
+let who=0;
+try{const s=JSON.parse(localStorage.getItem('cd_names')||'null');if(s){$('n0').value=s[0];$('n1').value=s[1]}}catch(e){}
+$('start').onclick=()=>{names[0]=$('n0').value.trim()||'ฉัน';names[1]=$('n1').value.trim()||'เธอ';
+  try{localStorage.setItem('cd_names',JSON.stringify(names))}catch(e){}
+  setNames();$('intro').style.display='none';setTimeout(()=>{say(0,'เคาท์ดาวน์ด้วยกันนะ 💗',3500);say(1,'อยู่ไกลแต่ใจใกล้กัน',3500)},400)};
+setNames();
+
+// ---------- ไฟประดับ + ดาว ----------
+function deco(){const L=$('lights');L.innerHTML='';const W=innerWidth,cols=['#ffd27a','#ff8a8a','#8ad6ff','#b9ff9a'];
+  for(let x=6,i=0;x<W;x+=26,i++){const seg=Math.max(160,W/4),f=(x%seg)/seg,b=document.createElement('div');b.className='bulb';b.style.cssText=`left:${x}px;top:${8+30*Math.sin(Math.PI*f)}px;color:${cols[i%4]};animation-delay:${(i%7)*.2}s`;L.appendChild(b)}
+  const S=$('stars');if(!S.children.length)for(let i=0;i<45;i++){const s=document.createElement('div');s.className='star';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*46}%;animation-delay:${Math.random()*2.5}s`;S.appendChild(s)}}
+deco();
+
+// ---------- เอฟเฟกต์ (หิมะ + พลุ) ----------
+const cv=$('fx'),cx=cv.getContext('2d');let W,H,dpr=Math.min(2,devicePixelRatio||1);
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',()=>{size();deco();if(document.body.classList.contains('fishing'))layout()});size();
+const snow=Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.2,v:20+Math.random()*40,d:Math.random()*6}));
+const parts=[],rockets=[];
+function rocket(x,ty){rockets.push({x,y:H,ty})}
+function burst(x,y){const h=Math.random()*360;for(let i=0;i<70;i++){const a=Math.PI*2*i/70,s=60+Math.random()*130;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:`hsl(${h+Math.random()*40},100%,${62+Math.random()*14}%)`})}}
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;cx.clearRect(0,0,W,H);
+  cx.fillStyle='rgba(255,255,255,.85)';
+  for(const s of snow){s.y+=s.v*dt;s.x+=Math.sin(now/1000+s.d)*12*dt;if(s.y>H){s.y=-4;s.x=Math.random()*W}cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.3);cx.fill()}
+  for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y-=560*dt;cx.fillStyle='#ffe9a8';cx.fillRect(r.x-1,r.y,2,10);if(r.y<=r.ty){burst(r.x,r.y);rockets.splice(i,1)}}
+  cx.globalCompositeOperation='lighter';
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.vx*=.985;p.vy=p.vy*.985+90*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt*.7;if(p.l<=0){parts.splice(i,1);continue}cx.globalAlpha=p.l;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2,0,6.3);cx.fill()}
+  cx.globalAlpha=1;cx.globalCompositeOperation='source-over';requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+function show(n=3){for(let i=0;i<n;i++)setTimeout(()=>rocket(W*(.15+Math.random()*.7),H*(.12+Math.random()*.25)),i*350)}
+stage.addEventListener('pointerdown',e=>{if(e.target===stage||e.target.id==='stars'||e.target.id==='ground'||e.target.id==='glow')rocket(e.clientX,Math.min(e.clientY,H*.4))});
+
+// ---------- โคม / พูด ----------
+function lantern(t){const l=document.createElement('div');l.className='lan';l.textContent=t;const r=catsEl.getBoundingClientRect();
+  l.style.left=(W/2-38+(Math.random()*60-30))+'px';l.style.top=(r.top-10)+'px';l.style.setProperty('--sx',(Math.random()*50+10)+'px');stage.appendChild(l);setTimeout(()=>l.remove(),12200)}
+$('bLan').onclick=()=>{const t=$('msg').value.trim()||'ขอให้เรามีกันและกันไปนานๆ';lantern(t);$('msg').value='';$('panel').classList.remove('on');toast('ปล่อยโคมแล้ว 🏮 ขอให้สมหวังนะ')};
+$('bSay').onclick=()=>{const t=$('msg').value.trim();if(!t)return;say(who,t,6000);hearts(who,2);$('msg').value='';$('panel').classList.remove('on')};
+$('msg').addEventListener('keydown',e=>{if(e.key==='Enter')$('bLan').click()});
+
+// ---------- เมนู ----------
+let fire=false;
+document.querySelectorAll('.d').forEach(b=>b.onclick=e=>{e.stopPropagation();const a=b.dataset.a;
+  if(a!=='write')$('panel').classList.remove('on');
+  if(a==='write'){$('panel').classList.toggle('on');if($('panel').classList.contains('on'))setTimeout(()=>$('msg').focus(),50)}
+  if(a==='fw'){show(5);toast('🎆 ปีใหม่นี้ขอให้เรามีความสุขมากๆ')}
+  if(a==='fire'){fire=!fire;$('fire').classList.toggle('on',fire);$('glow').classList.toggle('on',fire);b.classList.toggle('on',fire);toast(fire?'อุ่นขึ้นเยอะเลย 🔥':'ดับกองไฟแล้ว')}
+  if(a==='hug'){catsEl.classList.add('hug');hearts(0,5);hearts(1,5);say(0,'กอดแน่นๆ เลย',2500);setTimeout(()=>catsEl.classList.remove('hug'),3200)}
+  if(a==='fish')startFish()});
+
+// ---------- ตกปลา ----------
+let phase='idle',ft,bt,fishN=0,bitten=0;
+const lines=[...document.querySelectorAll('#lines line')],bobs=[...document.querySelectorAll('#lines circle')];
+function layout(){const pr=$('pond').getBoundingClientRect();cats.forEach((c,i)=>{const r=c.getBoundingClientRect(),sx=r.left+r.width*(i?.62:.38),sy=r.top+r.height*.72,bx=Math.max(pr.left+50,Math.min(pr.right-50,r.left+r.width/2)),by=pr.top+pr.height*.5;
+  lines[i].setAttribute('x1',sx);lines[i].setAttribute('y1',sy);lines[i].setAttribute('x2',bx);lines[i].setAttribute('y2',by);lines[i].setAttribute('stroke','rgba(255,255,255,.85)');lines[i].setAttribute('stroke-width','1.5');
+  bobs[i].setAttribute('cx',bx);bobs[i].setAttribute('cy',by)})}
+function startFish(){document.body.classList.add('fishing');setTimeout(layout,560);resetFish();toast('ทุ่นจมเมื่อไหร่ กดดึงทันที!',4000)}
+function resetFish(){phase='idle';clearTimeout(ft);clearTimeout(bt);bobs.forEach(b=>b.classList.remove('sink'));$('fact').className='btn';$('fact').textContent='รอปลากินเบ็ด'}
+$('fexit').onclick=()=>{resetFish();document.body.classList.remove('fishing')};
+$('fact').onclick=()=>{
+  if(phase==='idle'){phase='wait';$('fact').textContent='รอสักครู่… 🎣';ft=setTimeout(()=>{phase='bite';bitten=Math.random()<.5?0:1;bobs[bitten].classList.add('sink');$('fact').className='btn go';$('fact').textContent='ดึงเลย!';
+    bt=setTimeout(()=>{toast('ปลาหลุดไปแล้ว 😢');resetFish()},1300)},1800+Math.random()*3500)}
+  else if(phase==='wait'){toast('ดึงเร็วไป ปลาตกใจหนีหมดเลย 🫧');resetFish()}
+  else if(phase==='bite'){fishN++;toast(`🐟 ${names[bitten]} ตกได้ปลา! รวม ${fishN} ตัว`);hearts(bitten,3);say(bitten,'ได้ปลาแล้ว!',2500);resetFish()}
+};
+
+// ---------- นับถอยหลัง ----------
+let celebrated=false;const p2=n=>String(n).padStart(2,'0');
+function clock(){const ms=T-new Date();
+  if(ms<=0){$('clock').textContent='🎉 สุขสันต์ปีใหม่ '+TY;if(!celebrated){celebrated=true;toast('สุขสันต์ปีใหม่ '+TY+'! 🎆 ขอให้เรามีความสุขทุกวัน',9000);cats.forEach((c,i)=>{say(i,'สุขสันต์ปีใหม่!',8000);hearts(i,6)});setInterval(()=>show(3),1400)}return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  $('clock').textContent='⏳ อีก '+(d?d+' วัน ':'')+p2(h)+':'+p2(m)+':'+p2(s)}
+clock();setInterval(clock,1000);
+</script>
+</body>
+</html>

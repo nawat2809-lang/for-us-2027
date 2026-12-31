@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ลอยกระทงกัน 🌕</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--sky1:#0a0e2e;--sky2:#2a2a68;--water1:#17255a;--water2:#080c26;--text:#fff4e0;--soft:#b9bde6;--gold:#ffd27a;--panel:rgba(255,255,255,.09);--line:rgba(255,255,255,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky1:#0a0e2e}}
+:root[data-theme="dark"]{--sky1:#0a0e2e}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--sky1);color:var(--text);font-family:'Mali','Sarabun',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none}
+header{text-align:center;padding:12px 16px 4px;position:relative;z-index:5}
+h1{margin:0;font-size:1.5rem;font-weight:600;letter-spacing:.5px}
+header p{margin:2px 0 0;font-size:.8rem;color:var(--soft)}
+#scene{position:relative;flex:1;min-height:0;overflow:hidden;background:linear-gradient(180deg,var(--sky1),var(--sky2) 80%)}
+#sky{position:absolute;inset:0}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.moon{position:absolute;top:6%;right:14%;width:clamp(56px,14vw,84px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#ffe9a8 70%,#f6d77f);box-shadow:0 0 40px 12px rgba(255,235,170,.35),0 0 120px 40px rgba(255,235,170,.15);pointer-events:none}
+#water{position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(180deg,var(--water1),var(--water2));overflow:hidden;border-top:1px solid rgba(255,255,255,.1)}
+.shine{position:absolute;top:0;right:calc(14% + 8px);width:clamp(40px,10vw,60px);height:100%;background:linear-gradient(180deg,rgba(255,235,170,.35),transparent 85%);filter:blur(6px);animation:shim 3s ease-in-out infinite;pointer-events:none}
+@keyframes shim{50%{transform:scaleX(.6);opacity:.6}}
+.waves{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,transparent 60%,rgba(255,255,255,.09) 62% 66%,transparent 68%) 0 0/110px 22px;animation:wv 7s linear infinite}
+@keyframes wv{to{background-position:110px 0}}
+.boat{position:absolute;left:0;top:0;width:96px;margin:-70px 0 0 -48px;cursor:pointer;will-change:transform}
+.boat svg{width:100%;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .5s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.12) rotate(3deg)}}
+.bubble{position:absolute;left:50%;bottom:92%;width:max-content;max-width:190px;padding:7px 12px;border-radius:14px;background:rgba(255,248,226,.95);color:#4a3a20;font-size:.85rem;line-height:1.4;text-align:center;opacity:0;pointer-events:none;transform:translateX(-50%) scale(calc(1/var(--s,1)));transform-origin:50% 100%;transition:opacity .35s}
+.bubble.show{opacity:1}
+.ripple{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;border:2px solid rgba(255,255,255,.5);animation:rp 1.3s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(9);opacity:0}}
+.lantern{position:absolute;width:30px;height:38px;margin:-19px 0 0 -15px;border-radius:12px 12px 8px 8px;background:linear-gradient(#ffcf6b,#ff8f3a);box-shadow:0 0 24px 10px rgba(255,170,70,.55);pointer-events:none;animation:up 9s ease-in forwards}
+@keyframes up{0%{transform:translate(0,0);opacity:0}8%{opacity:1}50%{transform:translate(16px,-40vh)}100%{transform:translate(-12px,-95vh) scale(.5);opacity:0}}
+#panel{position:relative;z-index:5;display:flex;flex-direction:column;gap:10px;align-items:center;padding:14px 16px 18px;background:linear-gradient(180deg,#0b1030,#060818);border-top:1px solid var(--line)}
+.sw{display:flex;gap:12px}
+.dot{width:30px;height:30px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+.dot.on{border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.6)}
+.line{display:flex;gap:10px;width:min(94vw,520px)}
+input{flex:1;min-width:0;font-family:inherit;font-size:1rem;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);outline:none;user-select:text}
+input::placeholder{color:var(--soft)}
+input:focus{border-color:var(--gold)}
+#go{font-family:inherit;font-size:1rem;font-weight:600;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;background:linear-gradient(135deg,#ffd27a,#ff9f6b);color:#4a2a10;white-space:nowrap}
+#go:active{transform:scale(.96)}
+</style>
+</head>
+<body>
+<header><h1>🌕 ลอยกระทงกันนะ</h1><p>แตะท้องฟ้าเพื่อปล่อยโคม · แตะกระทงเพื่ออ่านคำอธิษฐาน</p></header>
+<div id="scene">
+  <div id="sky"><div class="moon"></div></div>
+  <div id="water"><div class="shine"></div><div class="waves"></div></div>
+</div>
+<div id="panel">
+  <div class="sw" id="sw"></div>
+  <div class="line">
+    <input id="wish" maxlength="60" placeholder="พิมพ์คำอธิษฐานของเรา…">
+    <button id="go">ลอยกระทง 🪷</button>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const water=$('water'),sky=$('sky'),wish=$('wish');
+const colors=['#ff7aa2','#ffd166','#7ad7ff','#c9a7ff'];
+let color=colors[0],W=0,H=0;
+const boats=[];
+
+// ดาว
+for(let i=0;i<70;i++){
+  const s=document.createElement('div');s.className='star';
+  const z=Math.random()*2.2+.8;
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*55}%;width:${z}px;height:${z}px;animation-delay:${Math.random()*3}s`;
+  sky.appendChild(s);
+}
+// ปุ่มเลือกสี
+colors.forEach((c,i)=>{
+  const b=document.createElement('button');b.className='dot'+(i?'':' on');b.style.background=c;b.setAttribute('aria-label','สีกระทง '+(i+1));
+  b.onclick=()=>{color=c;document.querySelectorAll('.dot').forEach(d=>d.classList.remove('on'));b.classList.add('on')};
+  $('sw').appendChild(b);
+});
+
+function kSVG(c){return `<svg viewBox="0 0 120 100">
+<circle cx="60" cy="24" r="16" fill="rgba(255,200,90,.3)"/>
+<ellipse cx="60" cy="82" rx="54" ry="14" fill="#2b8a52"/>
+<ellipse cx="60" cy="77" rx="46" ry="11" fill="#45b36d"/>
+<path d="M14 76 Q60 40 106 76 Q60 62 14 76Z" fill="#37a05f"/>
+<g fill="${c}"><ellipse cx="26" cy="68" rx="9" ry="14" transform="rotate(-62 26 68)"/><ellipse cx="42" cy="60" rx="9" ry="15" transform="rotate(-32 42 60)"/><ellipse cx="78" cy="60" rx="9" ry="15" transform="rotate(32 78 60)"/><ellipse cx="94" cy="68" rx="9" ry="14" transform="rotate(62 94 68)"/><ellipse cx="60" cy="57" rx="10" ry="16"/></g>
+<g fill="#fff" opacity=".45"><ellipse cx="60" cy="55" rx="4" ry="10"/><ellipse cx="42" cy="58" rx="3.5" ry="9" transform="rotate(-32 42 58)"/><ellipse cx="78" cy="58" rx="3.5" ry="9" transform="rotate(32 78 58)"/></g>
+<rect x="56.5" y="34" width="7" height="30" rx="2.5" fill="#fff6e5"/>
+<g class="flame"><ellipse cx="60" cy="26" rx="5" ry="9" fill="#ffb703"/><ellipse cx="60" cy="28" rx="2.4" ry="5" fill="#fff3b0"/></g>
+<path d="M34 66 L26 36M86 66 L94 36" stroke="#8a5a2b" stroke-width="2" stroke-linecap="round"/><circle cx="26" cy="35" r="1.8" fill="#ff5a3c"/><circle cx="94" cy="35" r="1.8" fill="#ff5a3c"/>
+</svg>`}
+
+const defaults=["ขอให้ทุกวันของเรายิ้มได้ 💗","ขอให้เรามีกันและกันไปนานๆ","ขอให้สุขภาพแข็งแรงทั้งคู่","ขอให้ปีหน้าดีกว่าเดิม ✨"];
+
+function launch(text,c,startX){
+  const el=document.createElement('div');el.className='boat';
+  el.innerHTML=kSVG(c)+'<div class="bubble"></div>';
+  const bub=el.querySelector('.bubble');bub.textContent=text;
+  water.appendChild(el);
+  const b={el,bub,x:startX,yf:1.15,ty:.2+Math.random()*.55,sp:7+Math.random()*9,ph:Math.random()*6,t:0};
+  boats.push(b);
+  el.addEventListener('pointerdown',e=>{e.stopPropagation();showBubble(b,3500)});
+  return b;
+}
+function showBubble(b,ms){
+  b.bub.classList.add('show');clearTimeout(b.bt);
+  b.bt=setTimeout(()=>b.bub.classList.remove('show'),ms);
+}
+function ripple(x,y){
+  const r=document.createElement('div');r.className='ripple';r.style.left=x+'px';r.style.top=y+'px';
+  water.appendChild(r);setTimeout(()=>r.remove(),1400);
+}
+
+function go(){
+  const text=wish.value.trim()||defaults[Math.floor(Math.random()*defaults.length)];
+  if(boats.length>14){const o=boats.shift();o.el.remove()}
+  const b=launch(text,color,W*(.3+Math.random()*.4));
+  ripple(b.x,H*.95);
+  showBubble(b,4500);
+  wish.value='';
+}
+$('go').onclick=go;
+wish.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+
+// แตะน้ำ -> ระลอกคลื่น / แตะฟ้า -> โคม
+water.addEventListener('pointerdown',e=>{const r=water.getBoundingClientRect();ripple(e.clientX-r.left,e.clientY-r.top)});
+sky.addEventListener('pointerdown',e=>{
+  const r=sky.getBoundingClientRect();
+  const l=document.createElement('div');l.className='lantern';
+  l.style.left=(e.clientX-r.left)+'px';l.style.top=(e.clientY-r.top)+'px';
+  sky.appendChild(l);setTimeout(()=>l.remove(),9200);
+});
+
+function size(){W=water.clientWidth;H=water.clientHeight}
+addEventListener('resize',size);size();
+
+// กระทงเริ่มต้น 2 ใบ
+[0,1].forEach(i=>{const b=launch(defaults[i],colors[i*2%4],W*(.25+i*.45));b.yf=b.ty}); 
+
+let last=performance.now();
+function tick(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  for(const b of boats){
+    b.t+=dt;
+    if(b.yf>b.ty)b.yf+=(b.ty-b.yf)*Math.min(1,dt*2.2);
+    b.x+=b.sp*dt*(.5+b.yf);
+    if(b.x>W+80)b.x=-80;
+    const s=.55+b.yf*.6;
+    const y=b.yf*(H-30)+Math.sin(b.t*1.6+b.ph)*3;
+    const rot=Math.sin(b.t*1.2+b.ph)*3;
+    b.el.style.setProperty('--s',s);
+    b.el.style.zIndex=Math.round(b.yf*100);
+    b.el.style.transform=`translate(${b.x}px,${y}px) rotate(${rot}deg) scale(${s})`;
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
